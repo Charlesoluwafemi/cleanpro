@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- viewport-fit=cover ensures content reaches notch/home-bar edges on iOS -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>CleanPro — Premium Cleaning Services | Book Instantly</title>
+<meta name="description" content="Book professional home, office, and Airbnb cleaning services. Insured, background-checked cleaners. Same-day availability. First cleaning $30 OFF.">
+<link rel="stylesheet" href="style.css">
+<style>
+/* Homepage section backgrounds */
+.s-hero     { background: none; }
+.s-quick    { background: var(--navy); }
+.s-services { background: var(--white); }
+.s-trust    { background: var(--off-white); }
+.s-ba       { background: var(--white); }
+.s-steps    { background: var(--off-white); }
+.s-reviews  { background: var(--white); }
+.s-stats    { background: var(--navy); }
+.s-promo    { background: linear-gradient(135deg, var(--gold) 0%, #c9a030 100%); }
+.s-final    { background: var(--navy); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">Clean<span>Pro</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="booking.html">Booking</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="tel:+15551234567" class="btn btn-outline-white btn-sm">📞 (555) 123-4567</a>
+      <a href="booking.html" class="btn btn-gold btn-sm">Book Now</a>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="index.html" class="nav-link-mobile active">Home</a>
+    <a href="services.html" class="nav-link-mobile">Services</a>
+    <a href="booking.html" class="nav-link-mobile">Booking</a>
+    <a href="about.html" class="nav-link-mobile">About</a>
+    <div class="mobile-menu-cta">
+      <a href="tel:+15551234567" class="btn btn-outline-white btn-sm">📞 (555) 123-4567</a>
+      <a href="booking.html" class="btn btn-gold btn-sm">Book Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero s-hero">
+  <div class="hero-bg">
+    <img src="images/cleaners.png" alt="Professional cleaners" fetchpriority="high">
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-promo">🎉 New customers get $30 OFF first cleaning</div>
+      <h1>The Easiest Way to Book a Cleaning in <em>New York City</em></h1>
+      <p class="hero-sub">Trusted cleaners. Instant booking. 100% satisfaction guaranteed.</p>
+      <div class="hero-btns">
+        <a href="booking.html?type=home" class="btn btn-gold btn-lg">🏠 Book Home Cleaning</a>
+        <a href="booking.html?type=office" class="btn btn-outline-white btn-lg">🏢 Book Office Cleaning</a>
+      </div>
+      <div class="trust-badges">
+        <div class="trust-badge"><span class="check">✓</span> Insured &amp; Bonded</div>
+        <div class="trust-badge"><span class="check">✓</span> Background-Checked Cleaners</div>
+        <div class="trust-badge"><span class="check">✓</span> Same-Day Availability</div>
+        <div class="trust-badge"><span class="check">✓</span> Transparent Pricing</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK BOOKING -->
+<section class="s-quick" style="padding:50px 0;">
+  <div class="container">
+    <div class="quick-book-card">
+      <div class="section-label" style="display:block;text-align:center;">Instant Quote</div>
+      <h3 style="text-align:center;font-size:1.4rem;margin-bottom:1.5rem;">Get Your Price in 30 Seconds</h3>
+      <form action="booking.html" method="get">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="q-type">What needs cleaning?</label>
+            <select id="q-type" name="type" class="form-control">
+              <option value="">Select type...</option>
+              <option value="home">🏠 Home / Apartment</option>
+              <option value="office">🏢 Office</option>
+              <option value="airbnb">🏡 Airbnb</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="q-size">Bedrooms / Sq ft</label>
+            <select id="q-size" name="size" class="form-control">
+              <option value="">Select size...</option>
+              <option value="studio">Studio</option>
+              <option value="1bed">1 Bedroom</option>
+              <option value="2bed">2 Bedrooms</option>
+              <option value="3bed">3 Bedrooms</option>
+              <option value="4bed">4+ Bedrooms</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="q-freq">Frequency</label>
+            <select id="q-freq" name="freq" class="form-control">
+              <option value="">Select frequency...</option>
+              <option value="once">One-time</option>
+              <option value="weekly">Weekly (save 15%)</option>
+              <option value="biweekly">Bi-weekly (save 10%)</option>
+              <option value="monthly">Monthly (save 5%)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-gold">Get Instant Price →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="s-services">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Our Services</span>
+      <h2>Professional Cleaning for Every Space</h2>
+      <p>From routine home cleaning to deep sanitization — we handle it all with expert care.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-card-img img-placeholder-1">
+          <div class="img-icon-overlay">🏠</div>
+        </div>
+        <div class="service-card-body">
+          <h3>Home Cleaning</h3>
+          <p>Regular cleaning to keep your home spotless. Dusting, vacuuming, mopping, and sanitizing every room.</p>
+          <a href="booking.html?type=home" class="btn btn-gold btn-sm">Book Now →</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-img img-placeholder-2">
+          <div class="img-icon-overlay">🧼</div>
+        </div>
+        <div class="service-card-body">
+          <h3>Deep Cleaning</h3>
+          <p>Top-to-bottom intensive cleaning covering every corner, appliance interior, grout, and hard-to-reach areas.</p>
+          <a href="booking.html?type=deep" class="btn btn-gold btn-sm">Book Now →</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-img img-placeholder-3">
+          <div class="img-icon-overlay">🏢</div>
+        </div>
+        <div class="service-card-body">
+          <h3>Office Cleaning</h3>
+          <p>Create a healthy, productive workspace. Daily, weekly, or custom schedules for businesses of all sizes.</p>
+          <a href="booking.html?type=office" class="btn btn-gold btn-sm">Book Now →</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-img img-placeholder-4">
+          <div class="img-icon-overlay">🏡</div>
+        </div>
+        <div class="service-card-body">
+          <h3>Airbnb Cleaning</h3>
+          <p>Fast turnovers, fresh linens, and 5-star presentation between every guest. Sync with your booking calendar.</p>
+          <a href="booking.html?type=airbnb" class="btn btn-gold btn-sm">Book Now →</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-img img-placeholder-5">
+          <div class="img-icon-overlay">🪑</div>
+        </div>
+        <div class="service-card-body">
+          <h3>Upholstery Cleaning</h3>
+          <p>Deep-clean sofas, chairs, and fabric furniture. Removes stains, odors, and allergens for a fresh feel.</p>
+          <a href="booking.html?type=upholstery" class="btn btn-gold btn-sm">Book Now →</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-img img-placeholder-6">
+          <div class="img-icon-overlay">🚚</div>
+        </div>
+        <div class="service-card-body">
+          <h3>Move In / Move Out</h3>
+          <p>Leave your old home spotless or prepare a new one. Full end-of-tenancy cleaning with landlord guarantees.</p>
+          <a href="booking.html?type=movein" class="btn btn-gold btn-sm">Book Now →</a>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem;">
+      <a href="services.html" class="btn btn-outline-navy">View All Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="s-trust">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Why CleanPro</span>
+      <h2>The Standard Others Aspire To</h2>
+      <p>We built CleanPro around one promise: you should never have to worry about your home again.</p>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-item">
+        <div class="trust-icon">🔒</div>
+        <div>
+          <h4>Insured &amp; Bonded</h4>
+          <p>Full $2M liability coverage on every booking. Your home and valuables are always protected.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">✅</div>
+        <div>
+          <h4>Background-Checked Cleaners</h4>
+          <p>Every cleaner passes a multi-stage verification including criminal background and reference checks.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">🌿</div>
+        <div>
+          <h4>Eco-Friendly Products</h4>
+          <p>We use non-toxic, EPA-certified green products — safe for children, pets, and the planet.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">⭐</div>
+        <div>
+          <h4>100% Satisfaction Guarantee</h4>
+          <p>Not happy? We'll re-clean within 24 hours at no extra charge. No questions, no hassle.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">📱</div>
+        <div>
+          <h4>Easy Online Booking</h4>
+          <p>Book in under 60 seconds, manage everything from your phone, and reschedule with one tap.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">💳</div>
+        <div>
+          <h4>Secure Payments</h4>
+          <p>Bank-level SSL encryption on all transactions. Pay securely by card — no cash needed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="s-ba">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Transformations</span>
+      <h2>See the Difference Professional Cleaning Makes</h2>
+    </div>
+    <div class="before-after-grid">
+      <div class="ba-card">
+        <div class="ba-split">
+          <div class="ba-half">
+            <img src="images/image2.png" alt="Kitchen before cleaning" loading="lazy">
+            <span class="ba-label">Before</span>
+          </div>
+          <div class="ba-half">
+            <img src="images/image2.png" alt="Kitchen after cleaning" loading="lazy">
+            <span class="ba-label after">After</span>
+          </div>
+        </div>
+        <div class="ba-card-body">
+          <h4>Kitchen Deep Clean</h4>
+          <p>Grease, grime &amp; stains completely removed</p>
+        </div>
+      </div>
+      <div class="ba-card">
+        <div class="ba-split">
+          <div class="ba-half">
+            <img src="images/before.png" alt="Office before cleaning" loading="lazy">
+            <span class="ba-label">Before</span>
+          </div>
+          <div class="ba-half">
+            <img src="images/image3.png" alt="Office after cleaning" loading="lazy">
+            <span class="ba-label after">After</span>
+          </div>
+        </div>
+        <div class="ba-card-body">
+          <h4>Office Space Refresh</h4>
+          <p>Desk surfaces, floors &amp; common areas revived</p>
+        </div>
+      </div>
+      <div class="ba-card">
+        <div class="ba-split">
+          <div class="ba-half">
+            <img src="images/before1.png" alt="Bathroom before cleaning" loading="lazy">
+            <span class="ba-label">Before</span>
+          </div>
+          <div class="ba-half">
+            <img src="images/after1.png" alt="Bathroom after cleaning" loading="lazy">
+            <span class="ba-label after">After</span>
+          </div>
+        </div>
+        <div class="ba-card-body">
+          <h4>Bathroom Restoration</h4>
+          <p>Mold, limescale &amp; soap scum eliminated</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="s-steps">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">How It Works</span>
+      <h2>From Booking to Spotless in 3 Steps</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Book Online in 60 Seconds</h3>
+        <p>Choose your service, pick a date and time, enter your address. No phone calls needed — everything is done online.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>We Send a Trusted Cleaner</h3>
+        <p>A background-checked, trained professional arrives on time with all supplies. You'll get a cleaner profile beforehand.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Enjoy a Spotless Space</h3>
+        <p>Return to a perfectly clean home. If anything isn't right, we'll fix it free within 24 hours — guaranteed.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem;">
+      <a href="booking.html" class="btn btn-gold btn-lg">Book Now — Takes 60 Seconds →</a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="s-reviews">
+  <div class="container">
+    <div class="rating-hero">
+      <span class="stars-big">★★★★★</span>
+      <div class="rating-num">4.9</div>
+      <p class="rating-label">Based on 2,847 verified reviews</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"CleanPro transformed my apartment before a dinner party. I booked the night before and they arrived right on time. The kitchen was absolutely gleaming — better than when I moved in. Will definitely use them every month."</p>
+        <div class="review-author">
+          <div class="review-avatar">SR</div>
+          <div><div class="review-name">Sarah R.</div><div class="review-loc">Upper West Side, NYC</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I manage 4 Airbnb properties and CleanPro is a lifesaver. They show up every time, the apartments look incredible, and my guests keep leaving 5-star reviews mentioning how clean everything is. Worth every penny."</p>
+        <div class="review-author">
+          <div class="review-avatar">MK</div>
+          <div><div class="review-name">Michael K.</div><div class="review-loc">Brooklyn, NY</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"We hired CleanPro for our office of 20 people. Professional, thorough, and incredibly easy to schedule through their portal. Our team actually commented on how much better the office feels. Highly recommend for any business."</p>
+        <div class="review-author">
+          <div class="review-avatar">JT</div>
+          <div><div class="review-name">Jessica T.</div><div class="review-loc">Midtown Manhattan, NYC</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Used them for a move-out clean and got my full security deposit back — first time that's ever happened. The cleaners were professional, detail-oriented, and finished ahead of schedule. Absolute five stars."</p>
+        <div class="review-author">
+          <div class="review-avatar">AL</div>
+          <div><div class="review-name">Amanda L.</div><div class="review-loc">Queens, NY</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I was skeptical about booking online but the process was incredibly smooth. The cleaner arrived with her own supplies, worked efficiently for 3 hours, and left our 2-bedroom looking brand new. Booking again next week."</p>
+        <div class="review-author">
+          <div class="review-avatar">DM</div>
+          <div><div class="review-name">David M.</div><div class="review-loc">Hoboken, NJ</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"After my renovation, the dust and mess was overwhelming. CleanPro's post-reno clean removed everything — dust from vents, paint from floors, debris from everywhere. The apartment was move-in ready in one session."</p>
+        <div class="review-author">
+          <div class="review-avatar">PW</div>
+          <div><div class="review-name">Patricia W.</div><div class="review-loc">Chelsea, NYC</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="s-stats" style="padding:70px 0;">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-num">15,000+</span>
+        <p class="stat-label">Happy Customers</p>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">70,000+</span>
+        <p class="stat-label">Cleanings Completed</p>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">100%</span>
+        <p class="stat-label">Satisfaction Guarantee</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO -->
+<section class="s-promo" style="padding:60px 0;">
+  <div class="container" style="text-align:center;">
+    <span class="section-label" style="color:var(--navy);opacity:.7;">Limited Time Offer</span>
+    <h2 style="color:var(--navy);margin-bottom:.5rem;">🎉 First Time Customer Special</h2>
+    <p style="color:rgba(11,31,59,.75);font-size:1.1rem;max-width:500px;margin:0 auto 1.8rem;">Get $30 OFF your first cleaning when you book online today. No promo code needed — discount applied automatically.</p>
+    <a href="booking.html" class="btn btn-outline-navy btn-lg">Claim Offer &amp; Book Now →</a>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="s-final" style="padding:90px 0;">
+  <div class="container" style="text-align:center;">
+    <span class="section-label">Get Started</span>
+    <h2 style="color:var(--white);max-width:560px;margin:0 auto 1rem;">Ready for a Cleaner Home?</h2>
+    <p style="color:rgba(255,255,255,.65);font-size:1.05rem;max-width:480px;margin:0 auto 2rem;">Join 15,000+ New Yorkers who trust CleanPro to keep their spaces immaculate.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="booking.html" class="btn btn-gold btn-lg">Book Cleaning Now →</a>
+      <a href="booking.html" class="btn btn-outline-white btn-lg">Get Instant Quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Clean<span>Pro</span></h3>
+        <p>New York's most trusted professional cleaning service. Insured, background-checked, and committed to your satisfaction.</p>
+        <div style="margin-top:1.2rem;display:flex;gap:.75rem;flex-wrap:wrap;">
+          <a href="booking.html" class="btn btn-gold btn-sm">Book Now</a>
+          <a href="tel:+15551234567" class="btn btn-outline-white btn-sm">📞 Call Us</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="services.html">Home Cleaning</a>
+        <a href="services.html">Deep Cleaning</a>
+        <a href="services.html">Office Cleaning</a>
+        <a href="services.html">Airbnb Cleaning</a>
+        <a href="services.html">Move In/Out</a>
+        <a href="services.html">Post-Renovation</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">How It Works</a>
+        <a href="#">Pricing</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">FAQ</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Refund Policy</a>
+        <a href="tel:+15551234567">📞 (555) 123-4567</a>
+        <a href="mailto:hello@cleanpro.com">✉️ hello@cleanpro.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 CleanPro LLC. All rights reserved.</span>
+      <div>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('hamburger');
+  var menu = document.getElementById('mobileMenu');
+
+  btn.addEventListener('click', function () {
+    var isOpen = menu.classList.toggle('open');
+    btn.classList.toggle('open', isOpen);
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    menu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+    // Prevent body scroll while menu is open
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  // Close menu when a link is tapped
+  menu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      menu.classList.remove('open');
+      btn.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      menu.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // Close menu on outside tap
+  document.addEventListener('click', function (e) {
+    if (menu.classList.contains('open') &&
+        !menu.contains(e.target) &&
+        !btn.contains(e.target)) {
+      menu.classList.remove('open');
+      btn.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      menu.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Book a Cleaning — CleanPro NYC</title>
+<meta name="description" content="Complete your CleanPro booking. Choose service, enter details, and confirm. Insured, background-checked cleaners.">
+<link rel="stylesheet" href="style.css">
+<style>
+body.booking-page {
+  padding-top: 0 !important;
+}
+
+body.booking-page .booking-header {
+  padding-top: calc(36px + 70px) !important;
+}
+</style>
+<style>
+/* ---- booking page ---- */
+.booking-page {
+  background: var(--off-white);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: 0;
+}
+.booking-header {
+  background: var(--navy);
+  padding: calc(36px + var(--nav-h, 70px)) 0 32px;
+  text-align: center;
+}
+.booking-header h1 {
+  color: var(--white);
+  font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+  margin-bottom: .5rem;
+}
+.booking-header p {
+  color: rgba(255,255,255,.65);
+  font-size: .97rem;
+}
+
+/* Progress bar */
+.progress-bar-section {
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-soft);
+  padding: 20px 0;
+}
+.progress-steps-row {
+  display: flex;
+  align-items: center;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.ps-wrap { display: flex; flex-direction: column; align-items: center; }
+.ps-dot {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .85rem; font-weight: 800;
+  flex-shrink: 0;
+  border: 2px solid;
+}
+.ps-dot.done  { background: var(--gold);       border-color: var(--gold);      color: var(--navy);  }
+.ps-dot.active{ background: var(--navy);       border-color: var(--navy);      color: var(--white); }
+.ps-dot.idle  { background: var(--white);      border-color: var(--gray-soft); color: var(--gray-mid); }
+.ps-label { font-size: .72rem; font-weight: 700; margin-top: .4rem; color: var(--gray-mid); white-space: nowrap; }
+.ps-label.active { color: var(--navy); }
+.ps-label.done   { color: var(--gold-dark); }
+.ps-line { flex: 1; height: 2px; margin: 0 .5rem; margin-bottom: 1.1rem; }
+.ps-line.done { background: var(--gold); }
+.ps-line.idle { background: var(--gray-soft); }
+
+/* Booking layout: two columns on wide, stacked on mobile */
+.booking-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* room picker */
+.room-picker {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: .5rem;
+}
+.room-opt {
+  border: 2px solid var(--gray-soft);
+  border-radius: var(--radius-sm);
+  padding: .7rem .4rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--trans);
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--gray-text);
+  user-select: none;
+  min-height: 56px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.room-opt:hover { border-color: var(--gold); color: var(--navy); }
+.room-opt.sel   { border-color: var(--gold); background: rgba(212,175,55,.1); color: var(--navy); }
+.room-opt-icon  { font-size: 1.1rem; display: block; margin-bottom: .2rem; }
+
+/* property type */
+.type-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .75rem;
+}
+.type-opt {
+  border: 2px solid var(--gray-soft);
+  border-radius: var(--radius-sm);
+  padding: 1rem .5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--trans);
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--gray-text);
+  user-select: none;
+  min-height: 72px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.type-opt:hover { border-color: var(--gold); color: var(--navy); }
+.type-opt.sel   { border-color: var(--gold); background: rgba(212,175,55,.1); color: var(--navy); }
+.type-opt-icon  { font-size: 1.6rem; display: block; margin-bottom: .4rem; }
+
+/* textarea */
+textarea.form-control {
+  resize: vertical;
+  min-height: 100px;
+  font-family: var(--font-body);
+  font-size: 1rem; /* prevent iOS zoom */
+}
+
+/* confirm btn wrap */
+.confirm-btn-wrap {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 1.8rem;
+  margin-top: 1.5rem;
+}
+.confirm-btn-wrap .btn { width: 100%; font-size: 1.05rem; padding: 1.1rem; }
+
+/* promo input */
+.promo-row {
+  display: flex;
+  gap: .5rem;
+  margin-top: 1rem;
+}
+.promo-row .form-control { flex: 1; }
+
+/* sticky sidebar — only on wide screens */
+.booking-sidebar-col .summary-card {
+  position: sticky;
+  top: 90px;
+}
+
+/* ---- Mobile sticky CTA bar ---- */
+/* Shown only on mobile — floats at the bottom of the viewport */
+.mobile-sticky-cta {
+  display: none;
+}
+
+/* ============================================================
+   BOOKING RESPONSIVE
+   ============================================================ */
+
+/* Tablet — collapse sidebar below form */
+@media (max-width: 1024px) {
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+  .booking-sidebar-col .summary-card {
+    position: static;
+  }
+  /* Reorder so summary appears before confirm on tablet too */
+  .booking-form-col  { order: 1; }
+  .booking-sidebar-col { order: 2; }
+}
+
+/* Mobile ≤768px */
+@media (max-width: 768px) {
+  .booking-header { padding: 28px 0 24px; }
+
+  /* Wrap main content in padding */
+  .booking-main-wrap { padding: 24px 0 100px; } /* 100px leaves room for sticky CTA */
+
+  /* Form cards tighter */
+  .form-card-body { padding: 1.2rem; }
+  .form-card-header { padding: 1rem 1.2rem; }
+
+  /* Type grid: 2 columns */
+  .type-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Room picker: 3 columns */
+  .room-picker { grid-template-columns: repeat(3, 1fr); }
+
+  /* Contact and date fields: single column */
+  .form-grid-2 { grid-template-columns: 1fr; }
+
+  /* Time slots: stacked */
+  .time-slots { grid-template-columns: 1fr; }
+
+  /* Add-ons: single column */
+  .addon-grid { grid-template-columns: 1fr; }
+
+  /* Promo row */
+  .promo-row { flex-direction: column; }
+  .promo-row .btn { width: 100%; }
+
+  /* On mobile, show sticky CTA bar instead of sidebar confirm button */
+  .mobile-sticky-cta {
+    display: block;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 800;
+    background: var(--white);
+    border-top: 1px solid var(--gray-soft);
+    padding: .9rem 1rem;
+    padding-bottom: calc(.9rem + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -4px 20px rgba(11,31,59,.12);
+  }
+  .mobile-sticky-cta .btn {
+    width: 100%;
+    font-size: 1rem;
+    padding: 1rem;
+  }
+
+  /* Hide the desktop confirm button wrap on mobile */
+  .confirm-btn-wrap { display: none; }
+
+  /* Progress bar labels — smaller on mobile */
+  .ps-label { font-size: .65rem; }
+  .ps-dot   { width: 32px; height: 32px; font-size: .78rem; }
+
+  /* Summary card — strip sticky, show inline */
+  .booking-sidebar-col .summary-card { position: static; }
+
+  /* Service summary inline row */
+  .service-summary-row { flex-wrap: wrap; gap: .5rem; }
+}
+
+/* Small phones ≤480px */
+@media (max-width: 480px) {
+  .booking-header h1 { font-size: 1.3rem; }
+  .booking-header p  { font-size: .88rem; }
+
+  /* Room picker: evenly 2 per row but wrap naturally */
+  .room-picker { grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+  .room-opt    { font-size: .75rem; padding: .6rem .25rem; }
+
+  /* Type grid stays 2-col but tighter */
+  .type-opt    { padding: .75rem .4rem; font-size: .78rem; }
+  .type-opt-icon { font-size: 1.3rem; }
+
+  /* Addon items */
+  .addon-item  { padding: .75rem; }
+  .addon-label { font-size: .82rem; }
+
+  /* Payment fields */
+  #card-num, #card-name { font-size: 1rem; }
+
+  /* Summary body */
+  .summary-body { padding: 1.2rem; }
+
+  /* Progress bar — hide labels on very small screens, keep dots */
+  .ps-label { display: none; }
+  .ps-line  { margin: 0 .3rem; margin-bottom: 0; }
+}
+
+/* Very small ≤360px */
+@media (max-width: 360px) {
+  .room-picker   { grid-template-columns: repeat(2, 1fr); gap: .35rem; }
+  .room-opt      { min-height: 52px; }
+  .type-grid     { grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+}
+
+/* Disable hover card lifts on touch */
+@media (hover: none) {
+  .room-opt:hover,
+  .type-opt:hover,
+  .time-slot:hover { transform: none; }
+}
+</style>
+</head>
+<body class="booking-page">
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">Clean<span>Pro</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="tel:+15551234567" class="btn btn-outline-white btn-sm">📞 (555) 123-4567</a>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="index.html" class="nav-link-mobile">Home</a>
+    <a href="services.html" class="nav-link-mobile">Services</a>
+    <a href="#" class="nav-link-mobile">Pricing</a>
+    <a href="#" class="nav-link-mobile">About</a>
+    <div class="mobile-menu-cta">
+      <a href="tel:+15551234567" class="btn btn-outline-white btn-sm">📞 (555) 123-4567</a>
+    </div>
+  </div>
+</nav>
+
+<!-- BOOKING HEADER -->
+<div class="booking-header">
+  <div class="container">
+    <h1>Complete Your Booking</h1>
+    <p>You're just a few details away from confirming your cleaning.</p>
+  </div>
+</div>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar-section">
+  <div class="container">
+    <div class="progress-steps-row">
+      <div class="ps-wrap">
+        <div class="ps-dot done">✓</div>
+        <div class="ps-label done">Choose Service</div>
+      </div>
+      <div class="ps-line done"></div>
+      <div class="ps-wrap">
+        <div class="ps-dot active">2</div>
+        <div class="ps-label active">Enter Details</div>
+      </div>
+      <div class="ps-line idle"></div>
+      <div class="ps-wrap">
+        <div class="ps-dot idle">3</div>
+        <div class="ps-label">Confirm Booking</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN BOOKING LAYOUT -->
+<div class="booking-main-wrap" style="padding:40px 0 80px;">
+  <div class="container">
+    <div class="booking-layout">
+
+      <!-- LEFT: FORM SECTIONS -->
+      <div class="booking-form-col">
+
+        <!-- 1. SERVICE SUMMARY -->
+        <div class="form-card">
+          <div class="form-card-header">
+            <div class="form-card-num">1</div>
+            <h3>Service Summary</h3>
+          </div>
+          <div class="form-card-body">
+            <div class="service-summary-row" style="display:flex;align-items:center;gap:1rem;background:var(--off-white);border-radius:var(--radius-sm);padding:1rem;">
+              <div style="width:52px;height:52px;background:rgba(212,175,55,.12);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0;">🏠</div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-weight:700;font-size:.95rem;color:var(--navy);">Home Cleaning</div>
+                <div style="font-size:.82rem;color:var(--gray-mid);margin:.1rem 0;">Standard · 2 Bedrooms</div>
+                <div style="font-size:.82rem;color:var(--gold);font-weight:700;">From $119</div>
+              </div>
+              <a href="services.html" style="font-size:.78rem;color:var(--gold);font-weight:700;text-decoration:underline;white-space:nowrap;flex-shrink:0;">Change</a>
+            </div>
+            <div style="margin-top:.75rem;padding:.75rem 1rem;background:rgba(212,175,55,.08);border-radius:var(--radius-sm);border-left:3px solid var(--gold);">
+              <span style="font-size:.82rem;font-weight:700;color:var(--gold);">🎉 $30 OFF applied — First-time customer discount</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. LOCATION -->
+        <div class="form-card">
+          <div class="form-card-header">
+            <div class="form-card-num">2</div>
+            <h3>Location Details</h3>
+          </div>
+          <div class="form-card-body">
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label for="address">Full Street Address *</label>
+              <input type="text" id="address" class="form-control" placeholder="123 Main Street, New York, NY 10001" autocomplete="street-address" required>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="unit">Apartment / Unit Number</label>
+                <input type="text" id="unit" class="form-control" placeholder="Apt 4B" autocomplete="address-line2">
+              </div>
+              <div class="form-group">
+                <label for="zipcode">ZIP Code *</label>
+                <input type="text" id="zipcode" class="form-control" placeholder="10001" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="postal-code" required>
+              </div>
+            </div>
+            <div class="form-group" style="margin-top:1rem;">
+              <label for="access">Building Access / Entry Instructions</label>
+              <input type="text" id="access" class="form-control" placeholder="e.g. Ring buzzer #12, doorman will let you in">
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. SCHEDULE -->
+        <div class="form-card">
+          <div class="form-card-header">
+            <div class="form-card-num">3</div>
+            <h3>Schedule Your Cleaning</h3>
+          </div>
+          <div class="form-card-body">
+            <div class="form-group" style="margin-bottom:1.4rem;">
+              <label for="date">Preferred Date *</label>
+              <input type="date" id="date" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>Preferred Time Slot *</label>
+              <div class="time-slots" style="margin-top:.5rem;">
+                <div class="time-slot selected" role="button" tabindex="0" onclick="selectTimeSlot(this)" onkeypress="if(event.key==='Enter')selectTimeSlot(this)">
+                  <span class="time-slot-icon">🌅</span>
+                  Morning
+                  <div style="font-size:.75rem;font-weight:400;margin-top:.15rem;color:var(--gray-mid);">8 AM – 12 PM</div>
+                </div>
+                <div class="time-slot" role="button" tabindex="0" onclick="selectTimeSlot(this)" onkeypress="if(event.key==='Enter')selectTimeSlot(this)">
+                  <span class="time-slot-icon">☀️</span>
+                  Afternoon
+                  <div style="font-size:.75rem;font-weight:400;margin-top:.15rem;color:var(--gray-mid);">12 PM – 4 PM</div>
+                </div>
+                <div class="time-slot" role="button" tabindex="0" onclick="selectTimeSlot(this)" onkeypress="if(event.key==='Enter')selectTimeSlot(this)">
+                  <span class="time-slot-icon">🌙</span>
+                  Evening
+                  <div style="font-size:.75rem;font-weight:400;margin-top:.15rem;color:var(--gray-mid);">4 PM – 8 PM</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. PROPERTY DETAILS -->
+        <div class="form-card">
+          <div class="form-card-header">
+            <div class="form-card-num">4</div>
+            <h3>Property Details</h3>
+          </div>
+          <div class="form-card-body">
+            <div class="form-group" style="margin-bottom:1.4rem;">
+              <label>Property Type *</label>
+              <div class="type-grid" style="margin-top:.5rem;">
+                <div class="type-opt sel" role="button" tabindex="0" onclick="selectType(this)" onkeypress="if(event.key==='Enter')selectType(this)">
+                  <span class="type-opt-icon">🏠</span>House
+                </div>
+                <div class="type-opt" role="button" tabindex="0" onclick="selectType(this)" onkeypress="if(event.key==='Enter')selectType(this)">
+                  <span class="type-opt-icon">🏢</span>Apartment
+                </div>
+                <div class="type-opt" role="button" tabindex="0" onclick="selectType(this)" onkeypress="if(event.key==='Enter')selectType(this)">
+                  <span class="type-opt-icon">💼</span>Office
+                </div>
+                <div class="type-opt" role="button" tabindex="0" onclick="selectType(this)" onkeypress="if(event.key==='Enter')selectType(this)">
+                  <span class="type-opt-icon">🏡</span>Airbnb
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Number of Bedrooms *</label>
+              <div class="room-picker" style="margin-top:.5rem;">
+                <div class="room-opt" role="button" tabindex="0" onclick="selectRoom(this)" onkeypress="if(event.key==='Enter')selectRoom(this)"><span class="room-opt-icon">🛋️</span>Studio</div>
+                <div class="room-opt sel" role="button" tabindex="0" onclick="selectRoom(this)" onkeypress="if(event.key==='Enter')selectRoom(this)"><span class="room-opt-icon">1</span>Bed</div>
+                <div class="room-opt" role="button" tabindex="0" onclick="selectRoom(this)" onkeypress="if(event.key==='Enter')selectRoom(this)"><span class="room-opt-icon">2</span>Beds</div>
+                <div class="room-opt" role="button" tabindex="0" onclick="selectRoom(this)" onkeypress="if(event.key==='Enter')selectRoom(this)"><span class="room-opt-icon">3</span>Beds</div>
+                <div class="room-opt" role="button" tabindex="0" onclick="selectRoom(this)" onkeypress="if(event.key==='Enter')selectRoom(this)"><span class="room-opt-icon">4+</span>Beds</div>
+              </div>
+            </div>
+            <div class="form-group" style="margin-top:1.2rem;">
+              <label for="bathrooms">Number of Bathrooms *</label>
+              <select id="bathrooms" class="form-control">
+                <option value="1">1 Bathroom</option>
+                <option value="2" selected>2 Bathrooms</option>
+                <option value="3">3 Bathrooms</option>
+                <option value="4">4+ Bathrooms</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. ADD-ONS -->
+        <div class="form-card">
+          <div class="form-card-header">
+            <div class="form-card-num">5</div>
+            <h3>Optional Add-Ons</h3>
+          </div>
+          <div class="form-card-body">
+            <p style="font-size:.88rem;margin-bottom:1.2rem;">Enhance your cleaning with these popular extras:</p>
+            <div class="addon-grid">
+              <label class="addon-item">
+                <input type="checkbox" onchange="updateTotal(this, 35)">
+                <div>
+                  <div class="addon-label">🍳 Kitchen Deep Clean</div>
+                  <div class="addon-price">+$35</div>
+                </div>
+              </label>
+              <label class="addon-item">
+                <input type="checkbox" onchange="updateTotal(this, 25)">
+                <div>
+                  <div class="addon-label">🚿 Bathroom Deep Clean</div>
+                  <div class="addon-price">+$25</div>
+                </div>
+              </label>
+              <label class="addon-item">
+                <input type="checkbox" onchange="updateTotal(this, 30)">
+                <div>
+                  <div class="addon-label">🔥 Oven Cleaning</div>
+                  <div class="addon-price">+$30</div>
+                </div>
+              </label>
+              <label class="addon-item">
+                <input type="checkbox" onchange="updateTotal(this, 45)">
+                <div>
+                  <div class="addon-label">🪟 Window Cleaning</div>
+                  <div class="addon-price">+$45</div>
+                </div>
+              </label>
+              <label class="addon-item">
+                <input type="checkbox" onchange="updateTotal(this, 20)">
+                <div>
+                  <div class="addon-label">🐾 Pet Hair Removal</div>
+                  <div class="addon-price">+$20</div>
+                </div>
+              </label>
+              <label class="addon-item">
+                <input type="checkbox" onchange="updateTotal(this, 40)">
+                <div>
+                  <div class="addon-label">🧺 Laundry &amp; Folding</div>
+                  <div class="addon-price">+$40</div>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. SPECIAL INSTRUCTIONS -->
+        <div class="form-card">
+          <div class="form-card-header">
+            <div class="form-card-num">6</div>
+            <h3>Special Instructions</h3>
+          </div>
+          <div class="form-card-body">
+            <div class="form-group">
+              <label for="instructions">Any notes for your cleaner?</label>
+              <textarea id="instructions" class="form-control" placeholder="e.g. Please focus on the master bathroom, avoid the study, use fragrance-free products, the cat is friendly..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. CONTACT INFO -->
+        <div class="form-card">
+          <div class="form-card-header">
+            <div class="form-card-num">7</div>
+            <h3>Your Contact Details</h3>
+          </div>
+          <div class="form-card-body">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="fname">First Name *</label>
+                <input type="text" id="fname" class="form-control" placeholder="Jane" autocomplete="given-name" required>
+              </div>
+              <div class="form-group">
+                <label for="lname">Last Name *</label>
+                <input type="text" id="lname" class="form-control" placeholder="Smith" autocomplete="family-name" required>
+              </div>
+            </div>
+            <div class="form-grid-2" style="margin-top:1rem;">
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" class="form-control" placeholder="jane@email.com" autocomplete="email" inputmode="email" required>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" class="form-control" placeholder="(555) 000-0000" autocomplete="tel" inputmode="tel" required>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /form col -->
+
+      <!-- RIGHT: SUMMARY + PAYMENT -->
+      <div class="booking-sidebar-col">
+
+        <div class="summary-card">
+          <div class="summary-header">
+            <h3>Booking Summary</h3>
+          </div>
+          <div class="summary-body">
+            <div class="summary-service">
+              <div class="summary-service-icon">🏠</div>
+              <div>
+                <div class="summary-service-name">Home Cleaning</div>
+                <div class="summary-service-type">Standard · 1 Bedroom · Morning</div>
+              </div>
+            </div>
+            <div class="summary-row">
+              <span class="label">Service base price</span>
+              <span class="value">$119.00</span>
+            </div>
+            <div class="summary-row">
+              <span class="label">Add-ons</span>
+              <span class="value" id="addon-total">$0.00</span>
+            </div>
+            <div class="summary-row" style="color:var(--gold);">
+              <span class="label">🎉 First-time discount</span>
+              <span class="value">–$30.00</span>
+            </div>
+            <div class="summary-total">
+              <span>Total</span>
+              <span class="price" id="grand-total">$89.00</span>
+            </div>
+
+            <!-- Promo code -->
+            <div class="promo-row">
+              <input type="text" class="form-control" placeholder="Promo code" style="font-size:.85rem;" aria-label="Promo code">
+              <button class="btn btn-outline-navy btn-sm" style="white-space:nowrap;">Apply</button>
+            </div>
+
+            <!-- Payment placeholder -->
+            <div class="payment-placeholder" style="margin-top:1.4rem;">
+              <div class="lock-icon">🔒</div>
+              <p style="font-size:.82rem;color:var(--gray-mid);font-weight:600;margin-bottom:.4rem;">Secure Payment</p>
+              <p style="font-size:.78rem;color:var(--gray-mid);">Your payment details are encrypted with 256-bit SSL. You won't be charged until after your cleaning.</p>
+              <div class="card-icons" style="margin-top:.8rem;">
+                <div class="card-icon" style="background:#1a1f71;color:#fff;">VISA</div>
+                <div class="card-icon" style="background:#eb001b;color:#fff;">MC</div>
+                <div class="card-icon" style="background:#003087;color:#fff;">PayPal</div>
+                <div class="card-icon">AMEX</div>
+              </div>
+            </div>
+
+            <div style="margin-top:1.2rem;">
+              <div class="form-group" style="margin-bottom:.8rem;">
+                <label for="card-name">Name on Card *</label>
+                <input type="text" id="card-name" class="form-control" placeholder="Jane Smith" autocomplete="cc-name">
+              </div>
+              <div class="form-group" style="margin-bottom:.8rem;">
+                <label for="card-num">Card Number *</label>
+                <input type="text" id="card-num" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19" inputmode="numeric" autocomplete="cc-number">
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="card-exp">Expiry *</label>
+                  <input type="text" id="card-exp" class="form-control" placeholder="MM / YY" maxlength="7" inputmode="numeric" autocomplete="cc-exp">
+                </div>
+                <div class="form-group">
+                  <label for="card-cvv">CVV *</label>
+                  <input type="text" id="card-cvv" class="form-control" placeholder="123" maxlength="4" inputmode="numeric" autocomplete="cc-csc">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop confirm button (hidden on mobile — see sticky CTA) -->
+        <div class="confirm-btn-wrap">
+          <button class="btn btn-gold btn-lg" onclick="handleConfirm(event)">
+            🔒 Confirm Booking — $<span class="btn-total-val">89.00</span>
+          </button>
+          <div class="confirm-trust" style="margin-top:1rem;">
+            <small>
+              <span>✓ Insured Cleaners</span> &nbsp;·&nbsp;
+              <span>✓ Background Checked</span> &nbsp;·&nbsp;
+              <span>✓ Satisfaction Guaranteed</span>
+            </small>
+          </div>
+          <p style="text-align:center;font-size:.78rem;color:var(--gray-mid);margin-top:.75rem;">
+            You won't be charged until after your cleaning is complete.
+            Free cancellation up to 24 hours before.
+          </p>
+        </div>
+
+      </div><!-- /sidebar -->
+
+    </div><!-- /layout -->
+  </div>
+</div>
+
+<!-- MOBILE STICKY CTA BAR (shown only on ≤768px) -->
+<div class="mobile-sticky-cta">
+  <button class="btn btn-gold" onclick="handleConfirm(event)">
+    🔒 Confirm Booking — $<span class="btn-total-val">89.00</span>
+  </button>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div id="success-modal" role="dialog" aria-modal="true" aria-label="Booking confirmed" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;align-items:center;justify-content:center;padding:1rem;">
+  <div style="background:var(--white);border-radius:var(--radius-lg);padding:2.5rem 2rem;max-width:480px;width:100%;text-align:center;box-shadow:var(--shadow-lg);">
+    <div style="font-size:3rem;margin-bottom:1rem;">🎉</div>
+    <h2 style="margin-bottom:.75rem;color:var(--navy);font-size:clamp(1.4rem,4vw,1.8rem);">Booking Confirmed!</h2>
+    <p style="color:var(--gray-text);margin-bottom:1.5rem;line-height:1.7;font-size:.93rem;">
+      Your cleaning has been booked. A confirmation email will be sent to your inbox within minutes, along with your cleaner's profile.
+    </p>
+    <div style="background:var(--off-white);border-radius:var(--radius-sm);padding:1.2rem;margin-bottom:1.5rem;text-align:left;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:.5rem;">
+        <span style="font-size:.85rem;color:var(--gray-mid);">Service</span>
+        <span style="font-weight:700;font-size:.85rem;">Home Cleaning</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:.5rem;">
+        <span style="font-size:.85rem;color:var(--gray-mid);">Booking ID</span>
+        <span style="font-weight:700;font-size:.85rem;color:var(--gold);">#CP-38419</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;">
+        <span style="font-size:.85rem;color:var(--gray-mid);">Amount</span>
+        <span style="font-weight:700;font-size:.85rem;">$89.00</span>
+      </div>
+    </div>
+    <a href="index.html" class="btn btn-gold" style="width:100%;">Return to Homepage</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Clean<span>Pro</span></h3>
+        <p>New York's most trusted professional cleaning service. Insured, background-checked, and committed to your satisfaction.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="services.html">Home Cleaning</a>
+        <a href="services.html">Deep Cleaning</a>
+        <a href="services.html">Office Cleaning</a>
+        <a href="services.html">Airbnb Cleaning</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">How It Works</a>
+        <a href="#">Pricing</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">FAQ</a>
+        <a href="#">Terms of Service</a>
+        <a href="tel:+15551234567">📞 (555) 123-4567</a>
+        <a href="mailto:hello@cleanpro.com">✉️ hello@cleanpro.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 CleanPro LLC. All rights reserved.</span>
+      <div><a href="#">Privacy</a><a href="#">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// --- Nav hamburger ---
+(function () {
+  var btn = document.getElementById('hamburger');
+  var menu = document.getElementById('mobileMenu');
+  if (!btn || !menu) return;
+  btn.addEventListener('click', function () {
+    var isOpen = menu.classList.toggle('open');
+    btn.classList.toggle('open', isOpen);
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    menu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  menu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      menu.classList.remove('open');
+      btn.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      menu.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    });
+  });
+})();
+
+// --- Set min date to today ---
+document.getElementById('date').min = new Date().toISOString().split('T')[0];
+
+// --- Time slot selection ---
+function selectTimeSlot(el) {
+  document.querySelectorAll('.time-slot').forEach(function(s) { s.classList.remove('selected'); });
+  el.classList.add('selected');
+}
+
+// --- Property type selection ---
+function selectType(el) {
+  document.querySelectorAll('.type-opt').forEach(function(s) { s.classList.remove('sel'); });
+  el.classList.add('sel');
+}
+
+// --- Room selection ---
+function selectRoom(el) {
+  document.querySelectorAll('.room-opt').forEach(function(s) { s.classList.remove('sel'); });
+  el.classList.add('sel');
+}
+
+// --- Add-on total ---
+var addonSum = 0;
+var BASE = 119, DISCOUNT = 30;
+
+function updateTotal(cb, price) {
+  addonSum += cb.checked ? price : -price;
+  if (addonSum < 0) addonSum = 0;
+  var grand = BASE + addonSum - DISCOUNT;
+  document.getElementById('addon-total').textContent = '$' + addonSum.toFixed(2);
+  document.getElementById('grand-total').textContent = '$' + grand.toFixed(2);
+  // Update all confirm button totals (desktop + mobile sticky)
+  document.querySelectorAll('.btn-total-val').forEach(function(el) {
+    el.textContent = grand.toFixed(2);
+  });
+}
+
+// --- Confirm ---
+function handleConfirm(e) {
+  e.preventDefault();
+  var modal = document.getElementById('success-modal');
+  modal.style.display = 'flex';
+}
+document.getElementById('success-modal').addEventListener('click', function(e) {
+  if (e.target === this) this.style.display = 'none';
+});
+
+// --- Card number formatting ---
+document.getElementById('card-num').addEventListener('input', function() {
+  var v = this.value.replace(/\D/g, '').substring(0, 16);
+  this.value = v.replace(/(.{4})/g, '$1 ').trim();
+});
+document.getElementById('card-exp').addEventListener('input', function() {
+  var v = this.value.replace(/\D/g, '').substring(0, 4);
+  if (v.length >= 3) v = v.substring(0, 2) + ' / ' + v.substring(2);
+  this.value = v;
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cleaning Services — CleanPro NYC</title>
+<meta name="description" content="Browse all professional cleaning services: home, deep, office, Airbnb, move-in/out, post-renovation and more. Book instantly online.">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ---- page-specific ---- */
+.service-full-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(11,31,59,.07);
+  transition: transform var(--trans), box-shadow var(--trans);
+  display: flex;
+  flex-direction: column;
+}
+.service-full-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+.service-full-img {
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+}
+.service-full-img .img-icon-overlay { font-size: 4rem; }
+.service-badge {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: .3rem .75rem;
+  border-radius: 100px;
+  z-index: 2;
+}
+.service-full-body {
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.service-full-body h3 { margin-bottom: .5rem; }
+.service-full-body p { font-size: .88rem; margin-bottom: 1rem; line-height: 1.6; flex: 1; }
+.service-meta {
+  display: flex;
+  gap: 1.2rem;
+  margin-bottom: 1.2rem;
+  flex-wrap: wrap;
+}
+.service-meta-item {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  font-size: .8rem;
+  color: var(--gray-mid);
+  font-weight: 600;
+}
+.service-meta-item span { color: var(--navy); }
+
+.quiz-card {
+  background: linear-gradient(135deg, var(--navy) 0%, #12305c 100%);
+  border-radius: var(--radius-lg);
+  padding: 3.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.quiz-card::before {
+  content: '?';
+  position: absolute;
+  right: 2rem; top: -1rem;
+  font-size: 10rem;
+  font-family: var(--font-display);
+  color: rgba(212,175,55,.08);
+  font-weight: 900;
+  line-height: 1;
+}
+.quiz-card h3 { color: var(--white); font-size: 1.8rem; margin-bottom: .75rem; }
+.quiz-card p { color: rgba(255,255,255,.65); font-size: 1rem; max-width: 440px; margin: 0 auto 1.8rem; }
+
+/* comparison table wrapper */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.compare-table th:first-child { min-width: 180px; }
+.compare-table td, .compare-table th { min-width: 130px; }
+.check-gold { color: var(--gold); font-weight: 700; }
+
+/* services full grid */
+.services-full-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.8rem;
+}
+
+/* ---- Mobile Nav ---- */
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  background: var(--navy);
+  padding: 1rem 1.5rem 1.5rem;
+  border-top: 1px solid rgba(212,175,55,.2);
+  position: absolute;
+  top: 70px;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  gap: 0;
+}
+.mobile-menu.open {
+  display: flex;
+}
+.mobile-menu a {
+  color: rgba(255,255,255,.85);
+  font-size: .95rem;
+  font-weight: 500;
+  padding: .75rem 0;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  text-decoration: none;
+}
+.mobile-menu a:last-child {
+  border-bottom: none;
+}
+.mobile-menu a.active,
+.mobile-menu a:hover {
+  color: var(--gold);
+}
+.mobile-menu-cta {
+  display: flex;
+  gap: .75rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+
+/* Hamburger animation */
+.nav-hamburger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nav-hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.nav-hamburger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---- Mobile overrides ---- */
+@media (max-width: 768px) {
+  .quiz-card {
+    padding: 2.5rem 1.5rem;
+  }
+  .quiz-card h3 {
+    font-size: 1.4rem;
+  }
+
+  .services-full-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-full-img {
+    height: 200px;
+  }
+
+  .section-header h2 {
+    font-size: 1.5rem;
+  }
+
+  section {
+    padding: 60px 0;
+  }
+
+  /* Page hero */
+  .page-hero {
+    padding: 110px 1.5rem 60px;
+  }
+
+  .page-hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .page-hero p {
+    font-size: .95rem;
+  }
+
+  .page-hero > div > div[style] {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Trust strip */
+  .trust-strip-inner {
+    gap: .6rem 1.5rem;
+  }
+
+  /* Comparison table */
+  .compare-table {
+    font-size: .82rem;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: .7rem .9rem;
+  }
+
+  /* Footer */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .footer-brand p {
+    max-width: 100%;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: .75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-hero h1 {
+    font-size: 1.5rem;
+  }
+
+  .section-header h2 {
+    font-size: 1.3rem;
+  }
+
+  .btn-lg {
+    padding: .9rem 1.4rem;
+    font-size: .9rem;
+  }
+
+  .service-full-img {
+    height: 180px;
+  }
+
+  /* Stack meta items */
+  .service-meta {
+    gap: .6rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">Clean<span>Pro</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html" class="active">Services</a></li>
+      <li><a href="booking.html">Booking</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="tel:+15551234567" class="btn btn-outline-white btn-sm">📞 (555) 123-4567</a>
+      <a href="booking.html" class="btn btn-gold btn-sm">Book Now</a>
+    </div>
+    <div class="nav-hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <!-- Mobile dropdown menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="services.html" class="active">Services</a>
+    <a href="booking.html">Booking</a>
+    <a href="#">About</a>
+    <div class="mobile-menu-cta">
+      <a href="tel:+15551234567" class="btn btn-outline-white btn-sm">📞 (555) 123-4567</a>
+      <a href="booking.html" class="btn btn-gold btn-sm">Book Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container page-hero-content">
+    <span class="section-label">Our Services</span>
+    <h1>Choose Your Cleaning Service</h1>
+    <p>Select the perfect cleaning service for your home or business</p>
+      <a href="booking.html" class="btn btn-gold btn-lg">Book a Service →</a>
+      <a href="#compare" class="btn btn-outline-white">Compare Services</a>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="container trust-strip-inner">
+    <div class="trust-badge"><span class="check">✓</span> Insured &amp; Bonded</div>
+    <div class="trust-badge"><span class="check">✓</span> Background-Checked Cleaners</div>
+    <div class="trust-badge"><span class="check">✓</span> 100% Satisfaction Guaranteed</div>
+    <div class="trust-badge"><span class="check">✓</span> Same-Day Availability</div>
+    <div class="trust-badge"><span class="check">✓</span> Eco-Friendly Products</div>
+  </div>
+</div>
+
+<!-- SERVICES GRID -->
+<section style="background:var(--white);">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">All Services</span>
+      <h2>Professional Cleaning for Every Need</h2>
+      <p>From routine upkeep to intensive deep cleans — choose the service that fits your situation.</p>
+    </div>
+    <div class="services-full-grid">
+
+      <!-- Apartment Cleaning -->
+      <div class="service-full-card">
+        <div class="service-full-img img-placeholder-1">
+          <div class="img-icon-overlay">🏠</div>
+          <div class="service-badge">Most Popular</div>
+        </div>
+        <div class="service-full-body">
+          <h3>Apartment &amp; Home Cleaning</h3>
+          <div class="service-meta">
+            <div class="service-meta-item">⏱ <span>2–4 hrs</span></div>
+            <div class="service-meta-item">💰 <span>From $89</span></div>
+            <div class="service-meta-item">📅 <span>Any day</span></div>
+          </div>
+          <p>Our signature cleaning covers every room in your home. Dusting, vacuuming, mopping, kitchen wipe-down, bathroom scrub, and bed linen changes. Ideal for weekly or bi-weekly maintenance.</p>
+          <a href="booking.html?type=home" class="btn btn-gold">Book This Service →</a>
+        </div>
+      </div>
+
+      <!-- Deep Cleaning -->
+      <div class="service-full-card">
+        <div class="service-full-img img-placeholder-2">
+          <div class="img-icon-overlay">🧼</div>
+        </div>
+        <div class="service-full-body">
+          <h3>Deep Cleaning</h3>
+          <div class="service-meta">
+            <div class="service-meta-item">⏱ <span>4–6 hrs</span></div>
+            <div class="service-meta-item">💰 <span>From $149</span></div>
+            <div class="service-meta-item">📅 <span>Any day</span></div>
+          </div>
+          <p>A full top-to-bottom intensive clean. Inside appliances, behind furniture, grout scrubbing, baseboards, light fixtures, and every hard-to-reach corner. Perfect for a seasonal reset or first-time clean.</p>
+          <a href="booking.html?type=deep" class="btn btn-gold">Book This Service →</a>
+        </div>
+      </div>
+
+      <!-- Move In / Out -->
+      <div class="service-full-card">
+        <div class="service-full-img img-placeholder-3">
+          <div class="img-icon-overlay">🚚</div>
+          <div class="service-badge">Deposit Guarantee</div>
+        </div>
+        <div class="service-full-body">
+          <h3>Move-In / Move-Out Cleaning</h3>
+          <div class="service-meta">
+            <div class="service-meta-item">⏱ <span>4–8 hrs</span></div>
+            <div class="service-meta-item">💰 <span>From $189</span></div>
+            <div class="service-meta-item">📅 <span>Any day</span></div>
+          </div>
+          <p>Designed to meet landlord and property manager standards. We clean every surface, inside every cabinet, and make sure the property is pristine — helping you recover your full security deposit.</p>
+          <a href="booking.html?type=movein" class="btn btn-gold">Book This Service →</a>
+        </div>
+      </div>
+
+      <!-- Post-Renovation -->
+      <div class="service-full-card">
+        <div class="service-full-img img-placeholder-4">
+          <div class="img-icon-overlay">🏗️</div>
+        </div>
+        <div class="service-full-body">
+          <h3>Post-Renovation Cleaning</h3>
+          <div class="service-meta">
+            <div class="service-meta-item">⏱ <span>5–8 hrs</span></div>
+            <div class="service-meta-item">💰 <span>From $229</span></div>
+            <div class="service-meta-item">📅 <span>Any day</span></div>
+          </div>
+          <p>Construction dust, paint splatters, debris, and grime from renovations removed completely. We clean vents, wipe surfaces, polish floors, and leave your newly renovated space truly move-in ready.</p>
+          <a href="booking.html?type=reno" class="btn btn-gold">Book This Service →</a>
+        </div>
+      </div>
+
+      <!-- Maid Service -->
+      <div class="service-full-card">
+        <div class="service-full-img img-placeholder-5">
+          <div class="img-icon-overlay">✨</div>
+          <div class="service-badge">Save 15%</div>
+        </div>
+        <div class="service-full-body">
+          <h3>Recurring Maid Service</h3>
+          <div class="service-meta">
+            <div class="service-meta-item">⏱ <span>2–3 hrs</span></div>
+            <div class="service-meta-item">💰 <span>From $75/visit</span></div>
+            <div class="service-meta-item">📅 <span>Weekly / Monthly</span></div>
+          </div>
+          <p>Set up a recurring schedule and enjoy a consistently clean home without ever thinking about it. Same trusted cleaner every visit, flexible scheduling, and automatic discounts for recurring bookings.</p>
+          <a href="booking.html?type=maid" class="btn btn-gold">Book This Service →</a>
+        </div>
+      </div>
+
+      <!-- Commercial -->
+      <div class="service-full-card">
+        <div class="service-full-img img-placeholder-6">
+          <div class="img-icon-overlay">🏢</div>
+        </div>
+        <div class="service-full-body">
+          <h3>Commercial Cleaning</h3>
+          <div class="service-meta">
+            <div class="service-meta-item">⏱ <span>Custom</span></div>
+            <div class="service-meta-item">💰 <span>Custom quote</span></div>
+            <div class="service-meta-item">📅 <span>Daily / Weekly</span></div>
+          </div>
+          <p>Offices, retail spaces, gyms, medical facilities, and more. We work around your schedule — including evenings and weekends — to maintain a spotless professional environment for your team and clients.</p>
+          <a href="booking.html?type=commercial" class="btn btn-gold">Book This Service →</a>
+        </div>
+      </div>
+
+      <!-- Airbnb -->
+      <div class="service-full-card">
+        <div class="service-full-img" style="background:linear-gradient(135deg,#1a4060,#2a6080);height:220px;position:relative;overflow:hidden;">
+          <div class="img-icon-overlay" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4rem;opacity:.5;">🏡</div>
+          <div class="service-badge">Superhost Ready</div>
+        </div>
+        <div class="service-full-body">
+          <h3>Airbnb &amp; Vacation Rental</h3>
+          <div class="service-meta">
+            <div class="service-meta-item">⏱ <span>2–4 hrs</span></div>
+            <div class="service-meta-item">💰 <span>From $99</span></div>
+            <div class="service-meta-item">📅 <span>Same-day OK</span></div>
+          </div>
+          <p>Hotel-level turnovers between guests. Fresh linens, restocked toiletries, sparkling bathrooms, and a welcoming presentation every time. Sync with your Airbnb calendar for automatic scheduling.</p>
+          <a href="booking.html?type=airbnb" class="btn btn-gold">Book This Service →</a>
+        </div>
+      </div>
+
+      <!-- Disinfection -->
+      <div class="service-full-card">
+        <div class="service-full-img" style="background:linear-gradient(135deg,#0d2a50,#1a4070);height:220px;position:relative;overflow:hidden;">
+          <div class="img-icon-overlay" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4rem;opacity:.5;">🦠</div>
+        </div>
+        <div class="service-full-body">
+          <h3>Disinfection &amp; Steam Cleaning</h3>
+          <div class="service-meta">
+            <div class="service-meta-item">⏱ <span>2–5 hrs</span></div>
+            <div class="service-meta-item">💰 <span>From $129</span></div>
+            <div class="service-meta-item">📅 <span>Any day</span></div>
+          </div>
+          <p>Hospital-grade disinfection using EPA-approved products and steam technology. Eliminates 99.9% of viruses, bacteria, and allergens. Ideal after illness, for immune-compromised households, or post-event.</p>
+          <a href="booking.html?type=disinfect" class="btn btn-gold">Book This Service →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HELP ME CHOOSE -->
+<section style="background:var(--off-white);">
+  <div class="container">
+    <div class="quiz-card">
+      <span class="section-label" style="color:var(--gold);">Not Sure?</span>
+      <h3>Let Us Recommend the Right Service</h3>
+      <p>Answer 3 quick questions and we'll match you with the perfect cleaning service and give you an instant price estimate.</p>
+      <a href="booking.html" class="btn btn-gold btn-lg">Take Quick Recommendation Quiz →</a>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section id="compare" style="background:var(--white);">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Compare</span>
+      <h2>Service Comparison Guide</h2>
+      <p>Not sure which service is right for you? Compare them side by side.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Best For</th>
+            <th>Duration</th>
+            <th>Price Range</th>
+            <th>Frequency</th>
+            <th>Book</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Home Cleaning</td>
+            <td>Regular upkeep</td>
+            <td>2–4 hrs</td>
+            <td class="price-range">$89 – $159</td>
+            <td>Weekly / Monthly</td>
+            <td><a href="booking.html?type=home" class="btn btn-gold btn-sm">Book</a></td>
+          </tr>
+          <tr>
+            <td>Deep Cleaning</td>
+            <td>Seasonal / first clean</td>
+            <td>4–6 hrs</td>
+            <td class="price-range">$149 – $279</td>
+            <td>One-time / Quarterly</td>
+            <td><a href="booking.html?type=deep" class="btn btn-gold btn-sm">Book</a></td>
+          </tr>
+          <tr>
+            <td>Move-In / Move-Out</td>
+            <td>Relocating</td>
+            <td>4–8 hrs</td>
+            <td class="price-range">$189 – $349</td>
+            <td>One-time</td>
+            <td><a href="booking.html?type=movein" class="btn btn-gold btn-sm">Book</a></td>
+          </tr>
+          <tr>
+            <td>Post-Renovation</td>
+            <td>After construction</td>
+            <td>5–8 hrs</td>
+            <td class="price-range">$229 – $449</td>
+            <td>One-time</td>
+            <td><a href="booking.html?type=reno" class="btn btn-gold btn-sm">Book</a></td>
+          </tr>
+          <tr>
+            <td>Maid Service</td>
+            <td>Busy households</td>
+            <td>2–3 hrs</td>
+            <td class="price-range">$75 – $129/visit</td>
+            <td>Weekly / Bi-weekly</td>
+            <td><a href="booking.html?type=maid" class="btn btn-gold btn-sm">Book</a></td>
+          </tr>
+          <tr>
+            <td>Commercial Cleaning</td>
+            <td>Offices &amp; businesses</td>
+            <td>Custom</td>
+            <td class="price-range">Custom quote</td>
+            <td>Daily / Weekly</td>
+            <td><a href="booking.html?type=commercial" class="btn btn-gold btn-sm">Book</a></td>
+          </tr>
+          <tr>
+            <td>Airbnb Cleaning</td>
+            <td>Short-term rentals</td>
+            <td>2–4 hrs</td>
+            <td class="price-range">$99 – $179</td>
+            <td>Per turnover</td>
+            <td><a href="booking.html?type=airbnb" class="btn btn-gold btn-sm">Book</a></td>
+          </tr>
+          <tr>
+            <td>Disinfection</td>
+            <td>Health &amp; safety</td>
+            <td>2–5 hrs</td>
+            <td class="price-range">$129 – $249</td>
+            <td>As needed</td>
+            <td><a href="booking.html?type=disinfect" class="btn btn-gold btn-sm">Book</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="text-align:center;margin-top:1.2rem;font-size:.85rem;color:var(--gray-mid);">Prices vary by property size and location. Get an exact quote in under 60 seconds when you book online.</p>
+  </div>
+</section>
+
+<!-- TRUST STRIP REPEAT -->
+<div class="trust-strip">
+  <div class="container trust-strip-inner">
+    <div class="trust-badge"><span class="check">✓</span> Insured &amp; Bonded</div>
+    <div class="trust-badge"><span class="check">✓</span> Background-Checked Cleaners</div>
+    <div class="trust-badge"><span class="check">✓</span> Satisfaction Guaranteed</div>
+    <div class="trust-badge"><span class="check">✓</span> Eco-Friendly Products</div>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<section style="background:var(--navy);padding:80px 0;text-align:center;">
+  <div class="container">
+    <span class="section-label">Get Started</span>
+    <h2 style="color:var(--white);margin-bottom:.8rem;">Ready to Book Your Cleaning?</h2>
+    <p style="color:rgba(255,255,255,.65);max-width:460px;margin:0 auto 2rem;font-size:1.05rem;">Choose any service above or let us recommend the perfect option for your space.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="booking.html" class="btn btn-gold btn-lg">Book Now — From $89 →</a>
+      <a href="tel:+15551234567" class="btn btn-outline-white btn-lg">📞 Talk to Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Clean<span>Pro</span></h3>
+        <p>New York's most trusted professional cleaning service. Insured, background-checked, and committed to your satisfaction.</p>
+        <div style="margin-top:1.2rem;display:flex;gap:.75rem;flex-wrap:wrap;">
+          <a href="booking.html" class="btn btn-gold btn-sm">Book Now</a>
+          <a href="tel:+15551234567" class="btn btn-outline-white btn-sm">📞 Call Us</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="services.html">Home Cleaning</a>
+        <a href="services.html">Deep Cleaning</a>
+        <a href="services.html">Office Cleaning</a>
+        <a href="services.html">Airbnb Cleaning</a>
+        <a href="services.html">Move In/Out</a>
+        <a href="services.html">Post-Renovation</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">How It Works</a>
+        <a href="#">Pricing</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">FAQ</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="tel:+15551234567">📞 (555) 123-4567</a>
+        <a href="mailto:hello@cleanpro.com">✉️ hello@cleanpro.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 CleanPro LLC. All rights reserved.</span>
+      <div><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Sitemap</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', function () {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+
+  // Close menu when a link is clicked
+  mobileMenu.querySelectorAll('a').forEach(function(link) {
+    link.addEventListener('click', function() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+</script>
+</body>
+</html>
